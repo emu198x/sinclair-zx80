@@ -1,7 +1,7 @@
 //! Family construction and session switching preserve each board's configuration.
 
+use emu198x_runtime_sinclair_zx80::{Model, ROM_FIRMWARE_ID, Zx80Runtime};
 use emu198x_shell::{FamilyRuntime, FirmwareImage, FirmwareSet, HeadlessSession, MachineCore};
-use runtime_sinclair_zx80::{Model, ROM_FIRMWARE_ID, Zx80Runtime};
 
 #[test]
 fn switching_from_a_ram_pack_to_usa_changes_ram_and_session_pacing() {
@@ -22,7 +22,7 @@ fn switching_from_a_ram_pack_to_usa_changes_ram_and_session_pacing() {
             .machine()
             .expect("loaded")
             .television_standard(),
-        machine_sinclair_zx80::TelevisionStandard::SixtyHz
+        emu198x_machine_sinclair_zx80::TelevisionStandard::SixtyHz
     );
     assert_eq!(
         session

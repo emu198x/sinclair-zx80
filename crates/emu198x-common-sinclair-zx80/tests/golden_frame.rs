@@ -39,7 +39,7 @@
 
 use std::{env, fs, io::BufReader, path::PathBuf};
 
-use common_sinclair_zx80::Zx80State;
+use emu198x_common_sinclair_zx80::Zx80State;
 
 /// Frames to settle before capture, matching `rom_boot.rs` so the two tests
 /// describe the same moment.

@@ -373,7 +373,7 @@ impl MachineCore for Zx80Runtime {
                     slot: image.slot.as_ref().to_owned(),
                     reason: error.to_string(),
                 })?;
-            self.tape = Some(common_sinclair_zx80::tape::pulses(&parsed));
+            self.tape = Some(emu198x_common_sinclair_zx80::tape::pulses(&parsed));
         }
         Ok(())
     }

@@ -1,7 +1,7 @@
 //! ZX80 keyboard input mapping.
 
 use crate::machine::Zx80Machine as Zx80;
-use common_sinclair_zx80::Zx80Key;
+use emu198x_common_sinclair_zx80::Zx80Key;
 use emu198x_shell::InputEvent;
 
 pub(crate) fn apply_input_event(machine: &mut Zx80, event: &InputEvent) {

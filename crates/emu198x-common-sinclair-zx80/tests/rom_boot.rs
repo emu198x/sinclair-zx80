@@ -4,7 +4,7 @@ use std::env;
 use std::fs;
 use std::path::PathBuf;
 
-use common_sinclair_zx80::{FB_WIDTH, Zx80State};
+use emu198x_common_sinclair_zx80::{FB_WIDTH, Zx80State};
 
 fn rom_path() -> Option<PathBuf> {
     if let Ok(p) = env::var("EMU198X_ZX80_ROM") {
@@ -38,7 +38,7 @@ fn rom_path() -> Option<PathBuf> {
 /// caught #1116: this test was `#[ignore]`d, so it went on asserting a row
 /// the picture had left. The expectation now derives from the ROM's own
 /// layout rather than from wherever the model happens to draw — see
-/// [`common_sinclair_zx80::video`]'s `FIRST_VISIBLE_LINE`.
+/// [`emu198x_common_sinclair_zx80::video`]'s `FIRST_VISIBLE_LINE`.
 /// Not `#[ignore]`d: it skips when no ROM is staged, which is what #295 asks
 /// for and what `golden_frame.rs` already does. Ignoring it is what stopped
 /// it running on the machines that *do* have the ROM.

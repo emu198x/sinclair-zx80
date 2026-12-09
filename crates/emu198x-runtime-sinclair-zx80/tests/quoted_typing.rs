@@ -1,8 +1,8 @@
 //! The ROM, rather than the legend table, decides whether typed quotes work.
 use std::{env, fs, path::PathBuf};
 
+use emu198x_runtime_sinclair_zx80::{Model, Zx80Runtime};
 use emu198x_shell::{FamilyRuntime, HeadlessSession, ScriptStep};
-use runtime_sinclair_zx80::{Model, Zx80Runtime};
 
 #[test]
 #[ignore = "FIXTURE: needs the stock 4 KiB ZX80 ROM — run with --ignored"]

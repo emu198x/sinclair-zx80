@@ -29,7 +29,7 @@ struct Zx80RuntimeSnapshotV4 {
     version: u16,
     time: u64,
     model_id: String,
-    machine: Option<common_sinclair_zx80::Zx80State>,
+    machine: Option<emu198x_common_sinclair_zx80::Zx80State>,
 }
 
 pub(crate) fn encode(runtime: &Zx80Runtime) -> Result<Vec<u8>, MachineError> {

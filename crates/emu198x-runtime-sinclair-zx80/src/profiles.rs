@@ -1,6 +1,6 @@
 //! ZX80 family profile catalogue.
 
-use common_sinclair_zx80::TelevisionStandard;
+use emu198x_common_sinclair_zx80::TelevisionStandard;
 
 use emu198x_shell::{
     CapabilitySet, ClockDesc, ClockRate, Family, FirmwareRequirement, MachineId, MachineProfile,

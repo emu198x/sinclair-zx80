@@ -1,6 +1,6 @@
 //! Legacy family headers must not conceal a different selected board or RAM.
+use emu198x_runtime_sinclair_zx80::{Model, Zx80Runtime};
 use emu198x_shell::{BootArtifacts, MachineCore, MachineError, boot_machine};
-use runtime_sinclair_zx80::{Model, Zx80Runtime};
 #[test]
 fn every_profile_accepts_only_matching_hardware_without_mutating_on_rejection() {
     for saved in Model::ALL {

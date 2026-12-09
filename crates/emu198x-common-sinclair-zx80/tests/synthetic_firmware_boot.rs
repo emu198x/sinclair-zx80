@@ -52,7 +52,7 @@
 
 use std::path::PathBuf;
 
-use common_sinclair_zx80::{FB_WIDTH, Zx80State};
+use emu198x_common_sinclair_zx80::{FB_WIDTH, Zx80State};
 
 /// Ink.
 const INK: u32 = 0xFF00_0000;

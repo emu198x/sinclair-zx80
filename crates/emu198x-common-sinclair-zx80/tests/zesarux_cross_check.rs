@@ -34,7 +34,7 @@
 //! ```text
 //! tools/zx8x-zesarux-capture/build.sh /tmp/zesarux
 //! tools/zx8x-zesarux-capture/capture.sh /tmp/zesarux/zesarux /tmp/zx80.bmp --machine ZX80
-//! EMU198X_ZX80_ZESARUX_BMP=/tmp/zx80.bmp cargo test -p machine-sinclair-zx80 --test zesarux_cross_check
+//! EMU198X_ZX80_ZESARUX_BMP=/tmp/zx80.bmp cargo test -p emu198x-machine-sinclair-zx80 --test zesarux_cross_check
 //! ```
 //!
 //! Skips when no capture is supplied.
@@ -175,7 +175,7 @@ fn the_text_area_matches_zesarux() {
     );
 
     let ours = golden("zx80-boot.png");
-    let our_y = common_sinclair_zx80::TelevisionStandard::FiftyHz.text_top();
+    let our_y = emu198x_common_sinclair_zx80::TelevisionStandard::FiftyHz.text_top();
     let shifted = |x: u32, y: u32| ours(x, our_y + y);
     let diffs = scanline_diff(&shifted, &theirs, (ZESARUX_X, ZESARUX_Y), 0..TEXT_H);
 

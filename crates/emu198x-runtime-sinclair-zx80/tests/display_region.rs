@@ -1,9 +1,9 @@
 //! The reported raster must follow the board's strap.
 
+use emu198x_runtime_sinclair_zx80::{Model, Zx80Runtime};
 use emu198x_shell::display::Display;
 use emu198x_shell::display::{NTSC_ACTIVE_LINES, PAL_ACTIVE_LINES};
 use emu198x_shell::{MachineCore, Region};
-use runtime_sinclair_zx80::{Model, Zx80Runtime};
 
 fn television(model: Model) -> (Region, f64) {
     let runtime = Zx80Runtime::blank(model);
@@ -39,7 +39,7 @@ fn the_active_line_count_follows_the_strap() {
 /// And the strap the machine is built with follows the profile.
 #[test]
 fn the_strap_follows_the_profile() {
-    use machine_sinclair_zx80::TelevisionStandard;
+    use emu198x_machine_sinclair_zx80::TelevisionStandard;
     assert_eq!(
         Model::Zx80.television_standard(),
         TelevisionStandard::FiftyHz

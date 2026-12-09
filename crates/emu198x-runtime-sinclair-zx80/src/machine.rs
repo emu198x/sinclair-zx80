@@ -1,8 +1,8 @@
 //! Runtime selection among fixed physical boards.
 use crate::Model;
-use common_sinclair_zx80::*;
-use machine_sinclair_zx80::Zx80 as Uk;
-use machine_sinclair_zx80_usa::Zx80 as Usa;
+use emu198x_common_sinclair_zx80::*;
+use emu198x_machine_sinclair_zx80::Zx80 as Uk;
+use emu198x_machine_sinclair_zx80_usa::Zx80 as Usa;
 use serde::Serialize;
 /// Concrete board held by the shared family runtime.
 pub enum Zx80Machine {

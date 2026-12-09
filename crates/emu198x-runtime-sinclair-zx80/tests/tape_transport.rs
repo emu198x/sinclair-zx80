@@ -7,13 +7,13 @@
 //! lead-in during boot and typing, and the loader then waits forever.
 //!
 //! These tests pin the separation itself; the ROM-level proof that the
-//! order matters lives in `machine-sinclair-zx80`'s `tape_load` suite.
+//! order matters lives in `emu198x-machine-sinclair-zx80`'s `tape_load` suite.
 
+use emu198x_runtime_sinclair_zx80::{Model, Zx80Runtime};
 use emu198x_shell::{
     ControlCommand, MachineCore, MediaImage, MediaKind, MediaSet, MediaTransportAction,
     MediaTransportCommand,
 };
-use runtime_sinclair_zx80::{Model, Zx80Runtime};
 
 const TAPE_SLOT: &str = "tape-1";
 

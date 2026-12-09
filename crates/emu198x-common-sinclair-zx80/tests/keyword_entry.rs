@@ -24,7 +24,7 @@ use std::env;
 use std::fs;
 use std::path::PathBuf;
 
-use common_sinclair_zx80::{FB_WIDTH, Zx80Key, Zx80State};
+use emu198x_common_sinclair_zx80::{FB_WIDTH, Zx80Key, Zx80State};
 
 /// ZX80 character set, codes 0..=63. Graphics codes are irrelevant here and
 /// are named rather than drawn.
@@ -42,7 +42,8 @@ const ORIGIN_X: usize = 80;
 /// Was a literal 24, fitted to a 240-line window and left behind when the
 /// window became the 288 a set shows. Taken from the video module now, so it
 /// cannot drift again — see #1116.
-const ORIGIN_Y: usize = common_sinclair_zx80::TelevisionStandard::FiftyHz.text_top() as usize;
+const ORIGIN_Y: usize =
+    emu198x_common_sinclair_zx80::TelevisionStandard::FiftyHz.text_top() as usize;
 const INK: u32 = 0xFF00_0000;
 
 fn rom_path() -> Option<PathBuf> {
