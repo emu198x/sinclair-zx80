@@ -3,7 +3,10 @@
 //! A second independent implementation beside the MAME check next door, which
 //! is what #295 asks for: that issue names EightyOne or zxsp, and ZEsarUX is
 //! here instead because it is the one this repo can drive headlessly and
-//! reproducibly — `tools/zx8x-zesarux-capture/` builds and captures it. The
+//! reproducibly — the scripts at
+//! <https://github.com/emu198x/emu198x/blob/main/tools/zx8x-zesarux-capture/build.sh> and
+//! <https://github.com/emu198x/emu198x/blob/main/tools/zx8x-zesarux-capture/capture.sh>, in emu198x/emu198x, build and
+//! capture it. The
 //! claim is the same either way: two implementations agree on what this ROM
 //! draws and where in the field it draws it.
 //!
@@ -21,9 +24,8 @@
 //! ZEsarUX renders both Sinclair machines into one 352x296 raster. The ZX80's
 //! text area starts at (48, 40) in it, against the ZX81's (50, 41) — the two
 //! pictures sit within a couple of pixels of each other, where MAME separates
-//! them by 26. Neither figure is asserted as agreement here; that
-//! disagreement is #1123, and this test compares the picture rather than its
-//! placement.
+//! them by 26. Neither figure is asserted as agreement here; this test
+//! compares the picture rather than its placement.
 //!
 //! Both origins were found by matching ink point-sets rather than assumed, and
 //! the boot screen carries about fifty ink pixels — all cursor — so the match
@@ -31,10 +33,13 @@
 //!
 //! # Producing a capture
 //!
+//! Run the two scripts from a checkout of emu198x/emu198x, then run this test
+//! from this repository:
+//!
 //! ```text
 //! tools/zx8x-zesarux-capture/build.sh /tmp/zesarux
 //! tools/zx8x-zesarux-capture/capture.sh /tmp/zesarux/zesarux /tmp/zx80.bmp --machine ZX80
-//! EMU198X_ZX80_ZESARUX_BMP=/tmp/zx80.bmp cargo test -p emu198x-machine-sinclair-zx80 --test zesarux_cross_check
+//! EMU198X_ZX80_ZESARUX_BMP=/tmp/zx80.bmp cargo test -p emu198x-common-sinclair-zx80 --test zesarux_cross_check
 //! ```
 //!
 //! Skips when no capture is supplied.
