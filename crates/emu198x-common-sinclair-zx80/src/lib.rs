@@ -40,11 +40,11 @@ use serde::{Deserialize, Serialize};
 
 /// The board's television-standard strap: a diode at D11, or no diode.
 ///
-/// `reference/by-system/sinclair-zx80/zx80-hardware-searle.txt`: D6
+/// Grant Searle's ZX80 hardware page: D6
 /// "indicates whether UK 50Hz or USA 60Hz display is to be used (via D11)",
 /// and "D6 will be low for USA (due to D11 pulling D6 low when /KBD is low)".
-/// `zx80-video-generation-tynemouth.txt` has the other half — the diode is
-/// "fitted at D11" on USA models and "omitted" on the standard UK one, and
+/// "How the ZX80 Generates Video" (Tynemouth Software, 2023) has the other
+/// half — the diode is "fitted at D11" on USA models and "omitted" on the standard UK one, and
 /// the firmware reads the setting "each cycle" to decide how much padding to
 /// put above and below the text.
 ///

@@ -3,9 +3,9 @@
 //! The ZX80 has no custom video chip. It has a 74LS373 character latch, a
 //! pair of 74LS157 multiplexers, and some open-collector inverters, and the
 //! CPU does the timing itself. This models that rather than borrowing the
-//! ZX81's ULA, which is what
-//! `reference/by-system/sinclair-zx80/zx80-video-hardware-reference.md` §5
-//! says to do — in terms: *"Do not model a ULA. There isn't one."*
+//! ZX81's ULA: the ZX80 has none, as "How the ZX80 Generates Video"
+//! (Tynemouth Software, 2023) and Grant Searle's ZX80 hardware page both
+//! describe.
 //!
 //! ## How a picture happens
 //!
@@ -371,7 +371,7 @@ const TEXT_LINES: u32 = 192;
 /// Frame line 0 is the end of the vertical sync pulse — see
 /// [`Zx80Video::vsync_stop`] — so the ROM's top pad *is* this offset.
 ///
-/// `reference/by-system/sinclair-zx80/zx80-video-generation-tynemouth.txt`
+/// "How the ZX80 Generates Video" (Tynemouth Software, 2023)
 /// tabulates the whole UK field: 6 lines of sync, 56 of pad, 192 of text, 56
 /// of pad, 310 in total. The model emits that field exactly. The real ROM's
 /// frame measures 64,167 T-states, which at 207 a line is 310.0, and the
