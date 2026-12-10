@@ -8,10 +8,10 @@
 //! an inverse `S`, which reads like a broken keyboard rather than a correct
 //! refusal.
 //!
-//! The table is documented at
-//! `reference/by-system/sinclair-zx80/zx80-keyword-entry-reference.md`, where
-//! `PRINT`/`O`, `NEW`/`Q` and `IF`/`U` are corroborated in prose by *The ZX80
-//! Companion*. This asserts the whole of it, so a regression in the CPU, the
+//! The table comes from the project's own measurements (unpublished), made by
+//! running the ZX80 ROM and decoding the screen. `PRINT`/`O`, `NEW`/`Q` and
+//! `IF`/`U` are corroborated in prose by *The ZX80 Companion* (Bob Maunder,
+//! Linsac, 2nd edition). This asserts the whole of it, so a regression in the CPU, the
 //! keyboard matrix or the character generator shows up as a wrong word rather
 //! than as a screen nobody reads.
 //!

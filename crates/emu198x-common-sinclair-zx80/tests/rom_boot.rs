@@ -119,7 +119,7 @@ fn rom_boots_to_its_power_on_screen() {
 /// It matters because it is *not* 312. Both crates carry `LINES_PER_FRAME =
 /// 312` as a free-run ceiling for firmware that never syncs, and the visible
 /// window used to be placed at `312 - 288`. Nothing emits 312:
-/// `reference/by-system/sinclair-zx80/zx80-video-generation-tynemouth.txt`
+/// "How the ZX80 Generates Video" (Tynemouth Software, 2023)
 /// tabulates the UK field as 6 sync + 56 pad + 192 text + 56 pad, and this is
 /// the measurement that agrees with it. See #1116.
 #[test]
