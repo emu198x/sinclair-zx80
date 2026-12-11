@@ -4,8 +4,8 @@
 //! is what #295 asks for: that issue names EightyOne or zxsp, and ZEsarUX is
 //! here instead because it is the one this repo can drive headlessly and
 //! reproducibly — the scripts at
-//! <https://github.com/emu198x/emu198x/blob/main/tools/zx8x-zesarux-capture/build.sh> and
-//! <https://github.com/emu198x/emu198x/blob/main/tools/zx8x-zesarux-capture/capture.sh>, in emu198x/emu198x, build and
+//! <https://github.com/emu198x/sinclair-zx81/blob/main/tools/zesarux-capture/build.sh> and
+//! <https://github.com/emu198x/sinclair-zx81/blob/main/tools/zesarux-capture/capture.sh>, in emu198x/sinclair-zx81, build and
 //! capture it. The
 //! claim is the same either way: two implementations agree on what this ROM
 //! draws and where in the field it draws it.
@@ -33,12 +33,12 @@
 //!
 //! # Producing a capture
 //!
-//! Run the two scripts from a checkout of emu198x/emu198x, then run this test
+//! Run the two scripts from a checkout of emu198x/sinclair-zx81, then run this test
 //! from this repository:
 //!
 //! ```text
-//! tools/zx8x-zesarux-capture/build.sh /tmp/zesarux
-//! tools/zx8x-zesarux-capture/capture.sh /tmp/zesarux/zesarux /tmp/zx80.bmp --machine ZX80
+//! tools/zesarux-capture/build.sh /tmp/zesarux
+//! tools/zesarux-capture/capture.sh /tmp/zesarux/zesarux /tmp/zx80.bmp --machine ZX80
 //! EMU198X_ZX80_ZESARUX_BMP=/tmp/zx80.bmp cargo test -p emu198x-common-sinclair-zx80 --test zesarux_cross_check
 //! ```
 //!
@@ -168,7 +168,7 @@ fn capture(var: &str) -> Option<Bmp> {
 fn the_text_area_matches_zesarux() {
     let Some(theirs) = capture("EMU198X_ZX80_ZESARUX_BMP") else {
         emu198x_test_skip::skip!(
-            "no ZEsarUX capture — see tools/zx8x-zesarux-capture/ and set EMU198X_ZX80_ZESARUX_BMP"
+            "no ZEsarUX capture — see tools/zesarux-capture/ in emu198x/sinclair-zx81 and set EMU198X_ZX80_ZESARUX_BMP"
         );
     };
     assert!(
