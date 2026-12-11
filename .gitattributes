@@ -2,3 +2,4 @@
 /test-data/zx80/board-split-v4/*.state binary
 /test-data/zx80/board-split-v4/*.frames binary
 /test-data/zx80/board-split-v4/*.audio binary
+/test-data/synthetic-firmware/sinclair-zx80*.rom binary
