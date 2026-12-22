@@ -41,6 +41,9 @@ The crates cover the UK and US boards, which differ only in that strap. The
 ROM is the caller's, and I have not checked whether different ROM versions
 behave differently.
 
+The runtime recognises the ROMs in MAME's `zx80` set by checksum, so it finds
+them in the ROM directory as zips or loose files under any name.
+
 ## Using it
 
 ```rust
