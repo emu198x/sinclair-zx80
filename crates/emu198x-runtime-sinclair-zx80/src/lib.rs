@@ -1,6 +1,7 @@
 //! Sinclair ZX80 family metadata and runtime surface.
 
 mod input;
+mod known_firmware;
 mod machine;
 mod profiles;
 mod queries;
