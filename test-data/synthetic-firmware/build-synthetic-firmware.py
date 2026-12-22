@@ -101,7 +101,7 @@ def _sinclair_zx_rom(size: int, char_page: int, with_program: bool) -> bytes:
 # Assembled from `sinclair-zx80-display.asm` in this directory. To change the
 # display routine, edit the assembly and regenerate:
 #
-#     asm198x asm --dialect pasmo --cpu z80 sinclair-zx80-display.asm -o out.bin
+#     asm198x asm --dialect pasmonext --cpu z80 sinclair-zx80-display.asm -o out.bin
 #
 # then paste the bytes here. Hand-assembling this by hand was tried first and
 # was a mistake: one absolute-versus-relative address slip sent the display

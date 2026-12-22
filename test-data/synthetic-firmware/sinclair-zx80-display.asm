@@ -51,7 +51,7 @@
 ; earlier and idles there for exactly those 32 cycles, so every line is the
 ; same length whether it carries characters or not.
 ;
-; Assemble with:  asm198x asm --dialect pasmo --cpu z80 sinclair-zx80-display.asm
+; Assemble with:  asm198x asm --dialect pasmonext --cpu z80 sinclair-zx80-display.asm
 
 R_ARM       equ $5E             ; 94: see "Arming R" above
 DFILE       equ $4100           ; 24 rows of 32 glyphs + NEWLINE
