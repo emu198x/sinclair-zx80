@@ -243,6 +243,31 @@ impl Zx80Video {
         }
     }
 
+    /// T-states that can pass before the frame ends, if the processor does not
+    /// end it or a line sooner.
+    pub(crate) fn quiet_tstates(&self) -> u32 {
+        (TSTATES_PER_FRAME - self.frame_tstate)
+            .min((LINES_PER_FRAME - self.display_line) * MAX_LINE_T - self.tstate)
+            - 1
+    }
+
+    /// `tstates` calls to [`tick`](Self::tick), no more than
+    /// [`quiet_tstates`](Self::quiet_tstates) of them.
+    pub(crate) fn run(&mut self, tstates: u32) {
+        debug_assert!(tstates <= self.quiet_tstates());
+        let end = self.tstate + tstates;
+        let lines = end / MAX_LINE_T;
+        self.tstate = end % MAX_LINE_T;
+        self.display_line += lines;
+        self.line_counter = ((u32::from(self.line_counter) + lines) & 0x07) as u8;
+        self.frame_tstate += tstates;
+    }
+
+    /// Whether the last fetch gave the shift register something to load.
+    pub(crate) const fn awaits_refresh(&self) -> bool {
+        self.pending
+    }
+
     /// A horizontal sync: the interrupt that released the `HALT` has been
     /// acknowledged and the beam starts a new line.
     ///
