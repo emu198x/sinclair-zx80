@@ -61,7 +61,23 @@ static KEYBOARD: emu198x_shell::StandardKeyboard = emu198x_shell::StandardKeyboa
     crate::input::knows_key_name,
     "shift",
     SHIFTED_LEGENDS,
-);
+)
+.with_catch_up(catch_up_frames);
+
+/// How long after `ch` the ROM next looks for a key. The ZX80 blanks the screen
+/// and ignores the keyboard while it works, and after every key it works
+/// through the whole line again. So each key needs longer as the line grows:
+/// two frames more than the standard gap at 20 characters, four at 110 and six
+/// at 200.
+///
+/// Storing a line takes up to ten frames with 9 KB of program.
+fn catch_up_frames(ch: char, line_length: u32) -> u32 {
+    if matches!(ch, '\n' | '\r') {
+        25
+    } else {
+        5 + line_length / 30
+    }
+}
 
 pub struct Zx80Runtime {
     profile: MachineProfile,
@@ -543,5 +559,20 @@ mod tests {
         assert_eq!(at('*'), Some("p"));
         assert_eq!(at('/'), Some("v"));
         assert_eq!(at('"'), Some("y"));
+    }
+}
+
+#[cfg(test)]
+mod typing_tests {
+    use super::KEYBOARD;
+    use emu198x_shell::KeyboardTarget;
+
+    /// The times come from the real ROM; `tests/typed_program.rs` checks them.
+    #[test]
+    fn typed_text_waits_for_the_rom() {
+        assert!(KEYBOARD.catch_up_frames('A', 20) >= 2);
+        assert!(KEYBOARD.catch_up_frames('A', 110) >= 4);
+        assert!(KEYBOARD.catch_up_frames('A', 200) >= 6);
+        assert!(KEYBOARD.catch_up_frames('\n', 110) >= 10);
     }
 }
